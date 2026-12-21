@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 484" width="920" height="484" role="img" aria-labelledby="title desc">
+<title id="title">MS9 的接球落点与双人同边惩罚</title>
+<desc id="desc">余 120 步，A 在红线内、白虚线外。保持接球点不动，队友从 B 移至 B′，两人分居中轴两侧，空间扣分从 0.0681 降到 0.0091。</desc>
+<defs>
+  <pattern id="stripe" width="2000" height="8000" patternUnits="userSpaceOnUse"><rect width="1000" height="8000" fill="#e7fff1" opacity=".055"/></pattern>
+  <clipPath id="court"><path d="M1000 0H11000L12000 1000V7000L11000 8000H1000L0 7000V1000Z"/></clipPath>
+  <style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;fill:#183930}.heading{font-weight:700;font-size:21px}.sub{font-size:15px;fill:#526e65}.fieldtext{fill:#e1efe6;font-size:15px}.num{font-family:Menlo,Consolas,monospace;font-size:18px;font-weight:600}.key{font-size:17px;font-weight:700;fill:#10372d;text-anchor:middle}.tag{fill:#104d40;font-weight:650}</style>
+</defs>
+<rect width="920" height="484" rx="15" fill="#f3f5ed"/>
+<rect width="612" height="484" rx="15" fill="#083e34"/>
+<text x="34" y="36" class="fieldtext">我方球门</text><text x="578" y="36" text-anchor="end" class="fieldtext">进攻方向　⟶</text>
+<g transform="translate(30 60) scale(.046)">
+  <g clip-path="url(#court)">
+    <rect width="12000" height="8000" fill="#4a6242"/>
+    <path d="M2000 2000L6000 0L10000 2000V6000L6000 8000L2000 6000Z" fill="#317057"/>
+    <path d="M2000 2520L6000 1040L10000 2520V5480L6000 6960L2000 5480Z" fill="#155846"/>
+    <rect width="12000" height="8000" fill="url(#stripe)"/>
+    <g fill="none" stroke="#9bbfa9" stroke-width="26">
+      <path d="M6000 0V8000M0 2400H1350V5600H0M12000 2400H10650V5600H12000"/>
+      <circle cx="6000" cy="4000" r="1000"/>
+      <path d="M0 4000H12000" stroke-dasharray="42 117" stroke="#dbead9" stroke-width="38"/>
+      <path d="M2000 2000L6000 0L10000 2000V6000L6000 8000L2000 6000Z" stroke="#ff9675" stroke-width="64"/>
+      <path d="M2000 2520L6000 1040L10000 2520V5480L6000 6960L2000 5480Z" stroke="#f4ffdf" stroke-width="43" stroke-dasharray="164 121"/>
+    </g>
+  </g>
+  <path d="M0 3000V1000L1000 0H11000L12000 1000V3000 M12000 5000V7000L11000 8000H1000L0 7000V5000 M0 3000H-220V5000H0 M12000 3000H12220V5000H12000" stroke="#eff6e7" stroke-width="48" fill="none"/>
+  <path d="M8100 1900L9600 2000" stroke="#ffda84" stroke-width="62"/>
+  <path d="M8100 2380V5440" stroke="#abe1f5" stroke-width="49" stroke-dasharray="140 100"/>
+  <path d="M7900 5310L8100 5630L8300 5310Z" fill="#abe1f5"/>
+</g>
+<text x="51" y="233" class="fieldtext">中轴</text>
+<g stroke="#062e26" stroke-width="2.5">
+  <circle cx="471.6" cy="152" r="17" fill="#ffcd70"/>
+  <rect x="386.6" y="131.4" width="32" height="32" rx="7" fill="#b5e6f2"/>
+  <rect x="386.6" y="324.6" width="32" height="32" rx="7" fill="#b5e6f2"/>
+</g>
+<text x="471.6" y="158" class="key">A</text><text x="402.6" y="153.4" class="key">B</text><text x="402.6" y="346.6" class="key">B′</text>
+<path d="M42 457h36" stroke="#ff9675" stroke-width="3"/><text x="86" y="463" class="fieldtext">红区参考线</text>
+<path d="M221 457h36" stroke="#f4ffdf" stroke-width="2" stroke-dasharray="7 4"/><text x="266" y="463" class="fieldtext">落点免扣线</text>
+<path d="M411 457h36" stroke="#dbead9" stroke-width="2" stroke-dasharray="2 5"/><text x="457" y="463" class="fieldtext">中轴</text>
+<text x="639" y="44" class="sub">MS9　·　余 120 步</text>
+<text x="639" y="83" class="heading">接球点 A 保持不变</text>
+<text x="639" y="112" class="sub">A (9600, 2000)</text>
+<path d="M639 138H892 M639 286H892" stroke="#c8d6cc"/>
+<text x="639" y="172" class="tag">同边 B</text><text x="890" y="172" text-anchor="end" class="sub">(8100, 1900)</text>
+<text x="639" y="201" class="sub">落点 0.0091 ＋ 同边 0.0590</text>
+<g><rect x="639" y="219" width="247" height="11" rx="2" fill="#cc6041"/><rect x="639" y="219" width="33.1" height="11" fill="#efa937"/></g>
+<text x="639" y="259" class="num">0.0681</text>
+<text x="639" y="321" class="tag">换边 B′</text><text x="890" y="321" text-anchor="end" class="sub">(8100, 6100)</text>
+<text x="639" y="350" class="sub">落点 0.0091 ＋ 同边 0.0000</text>
+<rect x="639" y="368" width="33.1" height="11" rx="2" fill="#efa937"/>
+<text x="639" y="408" class="num">0.0091</text>
+<text x="639" y="454" class="sub">只比较空间项，扣分越少越好。</text>
+</svg>

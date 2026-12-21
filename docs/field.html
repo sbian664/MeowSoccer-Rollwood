@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>MS9 · 接球点与双人站位</title>
+<style>
+:root{color-scheme:light;--paper:#f6f6f0;--sheet:#fffefa;--ink:#102f2c;--muted:#516962;--rule:#d5ddd5;--green:#006b57;--tint:#e1eee7;--warm:#9a4325;--soft:#f9e5cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1170px,94%);margin:auto;padding:26px 0 36px}
+header, .row,.coords,.clockhead,.legend,.mini,nav,.tabs,.presets,footer,summary{display:flex;align-items:center;gap:12px}
+header,.row,.clockhead,footer,summary{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:17px}
+.mark{font-weight:750;letter-spacing:.02em;color:var(--green);line-height:1.3}
+.mark svg{width:30px;height:23px;vertical-align:middle;margin-right:8px}
+.issue{font-size:13px;color:var(--muted);font-weight:550}
+h1{font:700 clamp(26px,3.4vw,40px)/1.2 "Songti SC","Noto Serif SC",serif;margin:0 0 10px;letter-spacing:.03em}
+h2{font-size:16px;margin:0;letter-spacing:.025em}
+p{margin:0} small,.hint,.legend,footer,.muted{color:var(--muted);font-size:13px}
+.intro{margin:23px 0 20px;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.intro p{color:var(--muted);font-size:14px}
+button,input{font:inherit;color:inherit;accent-color:var(--green)}
+button{appearance:none;border:1px solid var(--rule);background:var(--sheet);padding:8px 13px;cursor:pointer;border-radius:7px;font-size:14px;line-height:1.5;white-space:nowrap;font-weight:550}
+button:hover{border-color:var(--green);color:var(--green)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e6903b;outline-offset:3px}
+.tabs{gap:3px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);padding:4px}
+.tabs button{border:none;background:none;padding:8px 14px}
+.tabs button[aria-pressed=true]{background:var(--green);color:var(--sheet)}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(300px,1fr);gap:20px;align-items:stretch}
+.pitch{border:1px solid var(--rule);background:var(--sheet);border-radius:14px;overflow:hidden}
+.turf{background:#073e33;color:#eff7ea;position:relative}
+.turf .row{padding:16px 23px 0;color:#f3efd9;font-size:13px;font-weight:550}
+#pitch{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#pitch .handle{cursor:grab}
+#pitch.moving,#pitch.moving .handle{cursor:grabbing}
+.legend{background:#073e33;color:#dfede4;flex-wrap:wrap;justify-content:center;gap:6px 20px;padding:0 12px 16px}
+.legend span:before{content:"";display:inline-block;width:23px;margin:0 7px 4px 0;border-top:2.5px solid var(--line,#ff9574)}
+.legend .safe:before{border-top:2px dashed #ebf6de}
+.legend .axis:before{border-top:2px dotted #b6d5c9}
+.presets{padding:14px 18px;gap:7px;flex-wrap:wrap}
+.presets span{font-size:13px;color:var(--muted);margin-right:2px}
+#reflect{color:var(--green);background:var(--tint);margin-left:auto;border-color:transparent}
+.controls{border:1px solid var(--rule);background:var(--sheet);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:15px;min-width:0}
+.controls>section+section{padding-top:14px;border-top:1px solid var(--rule)}
+output,td,input,.mono,.scoreline b{font-variant-numeric:tabular-nums;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+.coords{margin-top:10px;gap:10px}
+.coords strong{font-size:13px;min-width:86px}
+.dot{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:100%;font:750 13px/1 ui-monospace,monospace;margin-right:6px;color:#142e2a;background:#ffca69}
+.dot.b{background:#a5dcea;border-radius:6px}
+.coords label{font-size:12px;min-width:0;color:var(--muted);display:flex;align-items:center;gap:5px;flex:1}
+.coords input[type=number]{border:1px solid var(--rule);border-radius:6px;background:var(--paper);min-width:0;width:100%;height:34px;padding:3px 5px;color:var(--ink);font-size:14px}
+#clock{font-size:21px;font-weight:650;color:var(--green)}
+#clockTrack{display:block;width:100%;height:35px;margin-top:7px}
+#left{display:block;width:100%;margin:0;height:25px;cursor:pointer}
+.ticks{position:relative;height:20px;color:var(--muted);font:12px/1.35 ui-monospace,monospace}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{left:0;transform:none}.ticks span:last-child{right:0;transform:none}
+.costs .row{margin:6px 0 3px;font-size:14px}
+.costs .row output{font-size:15px;color:var(--muted)}
+.costs .total{font-size:17px;font-weight:650;margin:11px 0 3px}
+.costs .total output{font-size:26px;color:var(--warm)}
+.bar{height:6px;background:var(--paper);display:flex;overflow:hidden;border-radius:5px;margin:6px 0}
+.bar i{display:block;height:100%;background:#eda546}.bar i+i{background:#cb684c}
+.note{border-left:3px solid var(--green);padding-left:12px;font-size:14px;line-height:1.7;margin-top:auto}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:20px 2px 22px;margin-top:10px}
+.below p,.below li{font-size:14px;line-height:1.8}
+#short{margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+td,th{padding:8px 7px;border-bottom:1px solid var(--rule);white-space:nowrap;text-align:right}
+th{font-weight:500;color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+tr.active{background:var(--tint);color:var(--green)}
+tr.active th{font-weight:650;color:inherit}
+footer{border-top:1px solid var(--rule);padding-top:15px;align-items:start;flex-wrap:wrap}
+a{color:var(--green);text-underline-offset:3px}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr) 305px;gap:13px}.controls{padding:15px}.presets{padding:12px}.presets button{padding:8px 10px}.presets span{display:none}.legend{font-size:12px;gap:5px 10px}.pitch{display:flex;flex-direction:column}.turf{flex:auto;display:flex;flex-direction:column;justify-content:space-between}.below{gap:22px}}
+@media(max-width:790px){.grid,.below{grid-template-columns:1fr;gap:14px}.grid{display:flex;flex-direction:column}.tabs{margin-top:2px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}.controls>section+section{border:none;padding:0}.note{margin:auto 0}.intro{margin:18px 0 14px}.below{margin-top:0}.presets{justify-content:center}.legend{font-size:13px}}
+@media(max-width:610px){main{padding-top:14px}header{padding-bottom:12px}.grid{gap:12px}.issue{font-size:12px}.mark{font-size:14px}.mark svg{width:25px}.intro p{font-size:13px}.tabs{width:100%}.tabs button{flex:1;padding:8px 4px;font-size:13px}.turf .row{padding:12px 14px 2px;font-size:12px}.legend{font-size:11px;gap:4px 12px;padding:4px 4px 12px}.legend span:before{width:15px;margin:0 4px 3px 0}.presets{display:grid;grid-template-columns:1fr 1fr;padding:10px;gap:5px}.presets button{font-size:13px;padding:9px}#reflect{margin:0}.controls{display:flex;gap:14px}.controls>section+section{border-top:1px solid var(--rule);padding-top:10px}.coords input[type=number]{font-size:16px;height:37px}.below{gap:21px}.coords{gap:7px}.below th,.below td{font-size:12px;padding:7px 4px}.below td:first-child,.below th:first-child{white-space:normal}#left{height:32px}}
+@media(prefers-color-scheme:dark){:root{--paper:#0c1e1b;--sheet:#142926;--ink:#eef6e9;--rule:#344c45;--muted:#b2c4bd;--green:#80d9b8;--tint:#22463c;--soft:#543624;--warm:#ffbf8d}}
+#mobileValue{display:none}@media(max-width:790px){#mobileValue{display:inline;font-variant-numeric:tabular-nums}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark"><svg viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M4 2H28L31 5V19L28 22H4L1 19V5Z M16 2V22 M1 8H4V16H1 M31 8H28V16H31"/><circle cx="16" cy="12" r="4"/></svg>MeowArena · 2v2</div><div class="issue">MS9　/　控球选路</div></header>
+<div class="intro">
+<div><h1>接球点与双人站位</h1><p>拖动 A 和 B，或把队友换到中轴另一侧。看看同一脚传球会少扣多少分。</p></div>
+<nav class="tabs" aria-label="空间正则方案"><button data-mode="red" aria-pressed="true">MS9 红区</button><button data-mode="blue" aria-pressed="false">历史蓝区组合</button><button data-mode="old" aria-pressed="false">旧椭圆</button></nav>
+</div>
+<div class="grid">
+<section class="pitch" aria-label="球场与示例站位">
+<div class="turf">
+<div class="row"><span>我方球门</span><span id="mobileValue"></span><span>进攻方向　⟶</span></div>
+<svg id="pitch" viewBox="-460 -280 12920 8590" aria-label="可拖动的预计接球点和队友位置，左上角为原点，向右进攻" role="img">
+<defs>
+<clipPath id="field"><path d="M1000 0H11000L12000 1000V7000L11000 8000H1000L0 7000V1000Z"/></clipPath>
+<pattern id="stripe" width="2000" height="8000" patternUnits="userSpaceOnUse"><rect width="1000" height="8000" fill="#f3fff5" opacity=".033"/></pattern>
+</defs>
+<g clip-path="url(#field)">
+<rect width="12000" height="8000" fill="#125e4d"/>
+<g id="shade"></g>
+<rect width="12000" height="8000" fill="url(#stripe)"/>
+<g fill="none" stroke="#e0eee0" stroke-width="23" opacity=".57">
+<path d="M6000 0V8000 M0 2400H1350V5600H0 M12000 2400H10650V5600H12000"/>
+<circle cx="6000" cy="4000" r="965"/>
+<circle cx="6000" cy="4000" r="45" fill="#fff"/>
+</g>
+<path d="M0 4000H12000" stroke="#d9ece5" stroke-width="26" stroke-dasharray="28 100" stroke-linecap="round" opacity=".92"/>
+<path id="outline" stroke-width="48" fill="none" stroke-linejoin="round"/>
+<path id="free" stroke="#eefadf" stroke-dasharray="108 82" stroke-width="34" fill="none" stroke-linejoin="round"/>
+</g>
+<path d="M0 3000V1000L1000 0H11000L12000 1000V3000 M12000 5000V7000L11000 8000H1000L0 7000V5000" stroke="#eaf5e9" fill="none" stroke-width="44"/>
+<path d="M0 3000H-215V5000H0 M12000 3000H12215V5000H12000" stroke="#ecf5e9" fill="#82b4a3" fill-opacity=".25" stroke-width="61"/>
+<line id="join" stroke="#f5f9e7" stroke-width="32" stroke-dasharray="80 61" opacity=".88"/>
+<g class="handle" id="a"><circle class="hit" r="440" fill="transparent"/><circle r="290" fill="#ffca69" stroke="#153831" stroke-width="52"/><text y="108" text-anchor="middle" font-size="320" font-weight="800" fill="#122f29">A</text></g>
+<g class="handle" id="b"><circle class="hit" r="440" fill="transparent"/><rect x="-275" y="-275" width="550" height="550" rx="123" fill="#a5dcea" stroke="#153831" stroke-width="52"/><text y="108" text-anchor="middle" font-size="320" font-weight="800" fill="#122f29">B</text></g>
+</svg>
+<div class="legend"><span id="edgeKey">红区参考线</span><span class="safe">落点免扣线</span><span class="axis">中轴</span></div>
+</div>
+<div class="presets"><span>试一试</span><button data-scene="wing">门前同边</button><button data-scene="wide">中场拉开</button><button data-scene="back">底线回撤</button><button id="reflect">队友换边 ↕</button></div>
+</section>
+<aside class="controls" aria-label="位置、时间与空间扣分">
+<section>
+<div class="row"><h2>预计到球时的位置</h2><span class="hint" id="side">同侧</span></div>
+<div class="coords"><strong><span class="dot">A</span>接球点</strong><label>x<input id="ax" aria-label="接球点 x" type="number" min="0" max="12000"></label><label>y<input id="ay" aria-label="接球点 y" type="number" min="0" max="8000"></label></div>
+<div class="coords"><strong><span class="dot b">B</span>队友</strong><label>x<input id="bx" aria-label="队友 x" type="number" min="300" max="11700"></label><label>y<input id="by" aria-label="队友 y" type="number" min="300" max="7700"></label></div>
+</section>
+<section>
+<div class="clockhead"><label for="left"><b>出脚前余时</b></label><div><output id="clock" for="left">120</output> 步</div></div>
+<svg id="clockTrack" aria-hidden="true" viewBox="0 0 250 35" preserveAspectRatio="none"><path id="area" fill="var(--tint)"/><path id="line" fill="none" stroke="var(--green)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle id="pin" r="3.8" fill="var(--green)"/></svg>
+<input id="left" type="range" min="0" max="250" value="120" aria-label="出脚前剩余步数">
+<div class="ticks"><span>0</span><span id="startTick" style="left:18.8%">47</span><span style="left:87.2%">218</span><span>250</span></div>
+<p class="hint" id="window"></p>
+</section>
+<section class="costs" aria-live="polite">
+<div class="row"><h2>空间扣分</h2><span class="hint">越低越好</span></div>
+<div class="row"><span>落点偏离</span><output id="single"></output></div>
+<div class="row"><span>双人同边</span><output id="pair"></output></div>
+<div class="bar"><i id="barA"></i><i id="barB"></i></div>
+<div class="total row"><span>合计</span><output id="sum"></output></div>
+</section>
+<p class="note" id="note"></p>
+</aside>
+</div>
+<div class="below">
+<section><h2>同一站位，三套方案</h2>
+<table><thead><tr><th>方案</th><th>落点</th><th>同边</th><th>合计</th></tr></thead><tbody id="compare"></tbody></table>
+</section>
+<section><h2 id="shortTitle">怎样读这张图</h2><p id="short"></p>
+<p class="muted">按平分、已进入控时、原首选为非射门演示。B 是输入给评分器的外推位置。阴影表示落点自身的偏离程度，曲线表示时间权重。这里单列空间项，实际选路还取决于候选价值、传球耗时等因素。</p></section>
+</div>
+<footer><span>球场 12,000 × 8,000　·　左上为原点，y 向下</span><nav><a href="strategy.md">战术价值表</a><a href="../src/MS9.cpp#L5854">MS9 源码</a></nav></footer>
+</main>
+<script>
+function clamp(n,low=0,high=1){return Math.min(high,Math.max(low,n))}
+function widthAt(x,mode){
+  return 1000 + (mode==='red' ? 3000 : 1700)*Math.max(0,1-Math.abs(x-6000)/6000)
+}
+function cost(p,mode){
+  const dx=Math.abs(p.x-6000),dy=Math.abs(p.y-4000)
+  const ratio=mode==='old' ? Math.hypot(dx/6100,dy/3020) : dy/widthAt(p.x,mode)
+  return Math.max(clamp((ratio-.74)/.60),clamp((mode==='old'?2000-p.x:dx-4000)/1500))
+}
+function pressure(a,b,mode){
+  const y=a.y-4000,z=b.y-4000
+  if(mode==='old'||y*z<=0)return 0
+  const lateral=clamp((Math.min(Math.abs(y),Math.abs(z))-390)/1400)
+  const depth=clamp((Math.abs((a.x+b.x)/2-6000)-900)/3400)
+  const pinch=clamp((5600-Math.hypot(a.x-b.x,a.y-b.y))/3600)
+  const rim=Math.max(cost(a,mode),cost(b,mode))
+  return lateral*(.28+.72*depth)*(.34+.66*pinch)*(.4+.6*rim)
+}
+function weight(t,old=false){
+  return Math.min(clamp(old?(t-44)/52:(t-17)/30),clamp((236-t)/18))
+}
+function score(mode,a,b,t){
+  const single=.115*weight(t,mode!=='red')*cost(a,mode==='red'?'red':'old')**2
+  const pair=.115*weight(t)*(mode==='blue'?1.4:1.3)*pressure(a,b,mode)
+  return {single,pair,sum:single+pair}
+}
+
+const el=id=>document.getElementById(id)
+const modes=['red','blue','old']
+const names={red:'MS9 红区',blue:'历史蓝区组合',old:'旧椭圆'}
+const scenes={wing:[9600,2000,8100,1900],wide:[6000,1200,4300,6700],back:[1000,4000,3800,2500]}
+let mode='red',a={},b={},moving=null
+const pitch=el('pitch')
+const set=(id,attr)=>Object.entries(attr).forEach(([k,v])=>el(id).setAttribute(k,v))
+const num=n=>n.toFixed(4)
+function pathFor(scheme,factor,cut){
+  if(scheme==='old'){
+    const rx=6100*factor,ry=3020*factor,x0=Math.max(6000-rx,cut)
+    const y0=ry*Math.sqrt(Math.max(0,1-((x0-6000)/rx)**2))
+    if(y0<.0001)return 'M'+(6000-rx)+' 4000a'+rx+' '+ry+' 0 1 0 '+(2*rx)+' 0a'+rx+' '+ry+' 0 1 0 '+(-2*rx)+' 0Z'
+    return 'M'+x0+' '+(4000-y0)+'A'+rx+' '+ry+' 0 1 1 '+x0+' '+(4000+y0)+'Z'
+  }
+  const low=widthAt(cut,scheme)*factor,high=widthAt(6000,scheme)*factor
+  return 'M'+cut+' '+(4000-low)+'L6000 '+(4000-high)+'L'+(12000-cut)+' '+(4000-low)+'V'+(4000+low)+'L6000 '+(4000+high)+'L'+cut+' '+(4000+low)+'Z'
+}
+function drawContours(){
+  const singleMode=mode==='red'?'red':'old',ink={red:'#ff9875',blue:'#8bcfff',old:'#ffd381'}[mode]
+  set('outline',{d:pathFor(mode,1,2000),stroke:ink})
+  set('free',{d:pathFor(singleMode,.74,2000)})
+  el('edgeKey').textContent={red:'红区参考线',blue:'蓝区同边参考线',old:'椭圆参考线'}[mode]
+  el('edgeKey').style.setProperty('--line',ink)
+  let bands=''
+  for(let j=0;j<32;j++){
+    const q=(j+.5)/32
+    const d='M0 0H12000V8000H0Z'+pathFor(singleMode,.74+.6*q,2000-1500*q)
+    bands+='<path fill-rule="evenodd" fill="#f49355" fill-opacity="'+(.004+.049*q)+'" d="'+d+'"/>'
+  }
+  el('shade').innerHTML=bands
+  el('shortTitle').textContent=names[mode]+' · '+(mode==='red'?'当前规则':'历史试验')
+  el('short').textContent={
+    red:'红线给出参考宽度。白虚线内，落点自身不扣分。即使两人都在红线内，站在中轴同侧仍可能扣分。空间项在余 47 至 218 步时最强，余 17 步起退出。',
+    blue:'蓝线只参与双人同边项，中场半宽 2,700。落点项沿用旧椭圆，余 44 步起退出。同边项乘 1.4，余 17 步起退出。曲线显示同边项的时间权重。',
+    old:'旧方案按椭圆衡量落点，另对己方底线附近的回撤取较大惩罚。这里不计算两个人是否同边。余 96 至 218 步时权重最大，余 44 步起退出。'
+  }[mode]
+  const first=mode==='old'?96:47
+  const d='M0 30L'+(mode==='old'?44:17)+' 30L'+first+' 6H218L236 30H250'
+  set('line',{d})
+  set('area',{d:d+'V34H0Z'})
+  el('startTick').style.left=(first/250*100)+'%'
+  el('startTick').textContent=first
+}
+function drawPoints(){
+  const scale=clamp(540/pitch.getBoundingClientRect().width,1,1.42)
+  for(const [key,p] of [['a',a],['b',b]]){
+    set(key,{transform:'translate('+p.x+' '+p.y+') scale('+scale+')'})
+    el(key+'x').value=p.x
+    el(key+'y').value=p.y
+  }
+  set('join',{x1:a.x,y1:a.y,x2:b.x,y2:b.y})
+}
+function render(){
+  drawPoints()
+  const t=Number(el('left').value),w=weight(t,mode==='old'),v=score(mode,a,b,t)
+  el('clock').textContent=t
+  set('pin',{cx:clamp(t,4,246),cy:30-24*w})
+  el('window').textContent=mode==='blue'?'同边权重 '+w.toFixed(2)+'　落点权重 '+weight(t,true).toFixed(2):'空间权重 '+w.toFixed(2)+'　'+(w===0?(t>=236?'尚未启用':'已退出'):w===1?'全额计入':'部分计入')
+  el('mobileValue').textContent='扣分 '+num(v.sum)
+  const side=(a.y-4000)*(b.y-4000)
+  el('side').textContent=side>0?'中轴同侧':side<0?'中轴异侧':'一人在中轴'
+  for(const k of ['single','pair','sum'])el(k).textContent=num(v[k])
+  el('barA').style.width=v.sum?100*v.single/v.sum+'%':'0%'
+  el('barB').style.width=v.sum?100*v.pair/v.sum+'%':'0%'
+  let note
+  if(!w)note='这个余时不计空间扣分。分值只会在此项的生效窗口内随站位改变。'
+  else if(mode==='old')note='只看 A。移动 B 不会改变旧椭圆的扣分。'
+  else if(side<=0)note='两人分处异侧或压在中轴上，同边项为零。A 的落点项仍单独计算。'
+  else if(!v.pair)note='两人同侧，但至少一人距中轴不超过 390，同边项为零。'
+  else note='保持 A 不动，把 B 换到另一侧，空间扣分会从 '+num(v.sum)+' 降至 '+num(v.single)+'。'
+  el('note').textContent=note
+  el('compare').innerHTML=modes.map(key=>{
+    const z=score(key,a,b,t)
+    return '<tr class="'+(mode===key?'active':'')+'"><th scope="row">'+names[key]+'</th><td>'+num(z.single)+'</td><td>'+num(z.pair)+'</td><td>'+num(z.sum)+'</td></tr>'
+  }).join('')
+}
+function place(key,x,y){
+  const p=key==='a'?a:b,low=key==='a'?0:300
+  p.x=clamp(Math.round(x),low,12000-low)
+  p.y=clamp(Math.round(y),low,8000-low)
+}
+function preset(key){
+  const [x,y,u,v]=scenes[key]
+  place('a',x,y);place('b',u,v);render()
+}
+for(const button of document.querySelectorAll('[data-mode]')){
+  button.onclick=()=>{
+    mode=button.dataset.mode
+    for(const choice of document.querySelectorAll('[data-mode]'))choice.setAttribute('aria-pressed',String(choice===button))
+    drawContours();render()
+  }
+}
+for(const button of document.querySelectorAll('[data-scene]'))button.onclick=()=>preset(button.dataset.scene)
+el('reflect').onclick=()=>{b.y=8000-b.y;render()}
+el('left').oninput=render
+for(const key of ['a','b'])for(const field of ['x','y']){
+  const input=el(key+field)
+  input.onchange=()=>{
+    const p=key==='a'?a:b
+    if(Number.isFinite(input.valueAsNumber))p[field]=input.valueAsNumber
+    place(key,p.x,p.y);render()
+  }
+  input.onkeydown=e=>{if(e.key==='Enter')input.blur()}
+}
+function coords(e){
+  const pt=pitch.createSVGPoint()
+  pt.x=e.clientX;pt.y=e.clientY
+  return pt.matrixTransform(pitch.getScreenCTM().inverse())
+}
+pitch.onpointerdown=e=>{
+  if(!e.isPrimary || e.button!==0)return
+  const q=coords(e),d=p=>Math.hypot(p.x-q.x,p.y-q.y)
+  const key=d(a)<d(b)?'a':'b'
+  const p=key==='a'?a:b
+  if(d(p)>Math.max(520,26*12920/pitch.getBoundingClientRect().width))return
+  moving={key,id:e.pointerId,dx:p.x-q.x,dy:p.y-q.y}
+  pitch.setPointerCapture(e.pointerId);pitch.classList.add('moving')
+  e.preventDefault()
+}
+pitch.onpointermove=e=>{
+  if(!moving||moving.id!==e.pointerId)return
+  const p=coords(e)
+  place(moving.key,p.x+moving.dx,p.y+moving.dy);render()
+}
+pitch.onlostpointercapture=()=>{moving=null;pitch.classList.remove('moving')}
+drawContours()
+preset('wing')
+window.addEventListener('resize',drawPoints)
+</script>
+</body>
+</html>

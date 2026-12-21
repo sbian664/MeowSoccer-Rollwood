@@ -1,0 +1,24 @@
+{
+  "source": {
+    "chars": 512937,
+    "bytes": 974872,
+    "sha": "c9bc336f6fecaa3b9295b7570a272d28f60b653224bc926aaefd58e78e530bfe",
+    "data": 153067
+  },
+  "file": "MS9.cpp",
+  "source_path": "src/MS9.cpp",
+  "packed": {
+    "chars": 261917,
+    "bytes": 684521,
+    "sha": "caefbc76866c9ca8272e5ab250730e3ca81cedb757c79a8e47dc7e8761059eb0",
+    "data": 116981
+  },
+  "within": true,
+  "route_bits": 16,
+  "verified": {
+    "layers": 92,
+    "values": 330480,
+    "decoded_sha256": "d11ab96ab3b9624caf13ca767b39f052b2da2645224e92a001c604e969714066",
+    "route_max_relative_error": 0.0
+  }
+}

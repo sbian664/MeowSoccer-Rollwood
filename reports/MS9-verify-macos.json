@@ -1,0 +1,14 @@
+{
+ "n": 338400,
+ "oracle_diff": 0,
+ "active_diff": 0,
+ "movement": 0,
+ "kick": 0,
+ "defense": 191380,
+ "defense_diff": 0,
+ "attack_diff": 3756,
+ "last32": 3730,
+ "last32_diff": 0,
+ "hash": "7bdea1b387e8688a97bf5c98a3ea484be81d269f0034384abaf8b71dad85ce67",
+ "src": "caefbc76866c9ca8272e5ab250730e3ca81cedb757c79a8e47dc7e8761059eb0"
+}

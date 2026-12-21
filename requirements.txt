@@ -1,0 +1,3 @@
+# Training. The codec and the forked simulator only need numpy.
+numpy>=1.24
+torch>=2.1

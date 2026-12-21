@@ -1,0 +1,3 @@
+# Preserve the bytes of the released program, UTF-8 weight literals and fixtures.
+* -text
+*.npz binary

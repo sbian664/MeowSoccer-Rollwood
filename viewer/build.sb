@@ -1,0 +1,4 @@
+(version 1)(deny default)(allow process-exec process-fork sysctl-read mach-lookup file-read-metadata)
+(allow file-read* (subpath "/usr") (subpath "/System") (subpath "/Applications/Xcode.app") (subpath "/Library/Developer") (subpath "/dev") (subpath "/private/var/db") (subpath (param "ROOT")))
+(allow file-write* (subpath (param "ROOT")) (literal "/dev/null"))
+(allow file-read* (literal "/") (subpath "/Library"))

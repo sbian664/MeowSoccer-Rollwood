@@ -1,0 +1,10 @@
+{
+  "n": 57600,
+  "flags": [
+    "-fno-sanitize-recover=all",
+    "-fsanitize=bounds-strict"
+  ],
+  "binary": "57b0f3ef6a6d9cf4afbe9202e393fd1cd09c7fb6bdd5d495333c4f32c726d259",
+  "source_before_comment_cleanup": "f3a17439bb7a86d90875d2105173beb2d71c6389dae94bd1abbec75ffc05787a",
+  "edition_source": "c9bc336f6fecaa3b9295b7570a272d28f60b653224bc926aaefd58e78e530bfe"
+}

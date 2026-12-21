@@ -1,0 +1,2 @@
+(version 1)(deny default)(allow process-exec (literal (param "BIN")))(allow sysctl-read)(allow file-read* (subpath "/usr/lib") (subpath "/System/Library") (literal (param "BIN")) (literal "/dev/null"))
+(allow file-read* (literal "/") (subpath "/usr") (subpath "/System") (subpath "/Library") (subpath "/private/var/db") (subpath "/dev"))
